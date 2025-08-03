@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Zapz Suite – The All‑in‑One Digital Powerhouse (Upgraded Tools)</title>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2920261333638377"
+     crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- PDF & Drag-and-Drop Libraries -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.14.0/Sortable.min.js"></script>
+    <!-- SheetJS for Excel handling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #F9FAFB;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+        }
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        .file-thumbnail {
+            border: 2px solid #4b5563;
+            cursor: grab;
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+            background-color: #374151;
+        }
+        .file-thumbnail:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        .file-thumbnail .thumbnail-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 2px 4px;
+            font-size: 10px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sortable-ghost {
+            opacity: 0.4;
+            border: 2px dashed #38bdf8;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #38bdf8;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Fix for date/time picker icon color in dark mode */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="py-4 px-6 md:px-12 fixed top-0 left-0 w-full z-50 bg-gray-900/50 backdrop-blur-lg border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" id="home-link" class="text-2xl font-bold tracking-tight cursor-pointer flex items-center gap-2">
+                <img src="https://i.ibb.co/7j6X0Gk/zapz-logo-new.png" alt="Zapz Suite Logo" class="h-8 w-8">
+                <span class="gradient-text">Zapz Suite</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#" class="nav-link text-gray-300 hover:text-sky-400 transition-colors" data-page="page-home">Home</a>
+                <!-- Tools Dropdown -->
+                <div class="relative group">
+                    <button class="text-gray-300 hover:text-sky-400 transition-colors flex items-center">
+                        Tools
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="absolute -left-4 mt-2 w-48 bg-gray-800 rounded-md shadow-lg py-1 z-20 hidden group-hover:block">
+                        <a href="#" class="nav-link block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700" data-page="page-pdf-tool">PDF & Image Toolkit</a>
+                        <a href="#" class="nav-link block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700" data-page="page-timestamp-tool">Photo Timestamper</a>
+                        <a href="#" class="nav-link block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700" data-page="page-xerox-tool">PDF Xerox Effect</a>
+                    </div>
+                </div>
+                <a href="#about-section" class="text-gray-300 hover:text-sky-400 transition-colors">About Us</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden mt-4">
+            <a href="#" class="nav-link block py-2 px-4 text-sm text-gray-300 hover:bg-gray-800 rounded" data-page="page-home">Home</a>
+            <a href="#" class="nav-link block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 rounded" data-page="page-pdf-tool">PDF & Image Toolkit</a>
+            <a href="#" class="nav-link block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 rounded" data-page="page-timestamp-tool">Photo Timestamper</a>
+            <a href="#" class="nav-link block px-4 py-2 text-sm text-gray-300 hover:bg-gray-800 rounded" data-page="page-xerox-tool">PDF Xerox Effect</a>
+            <a href="#about-section" class="block py-2 px-4 text-sm text-gray-300 hover:bg-gray-800 rounded">About Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page Section -->
+        <section id="page-home" class="page-section active">
+            <div class="min-h-screen flex items-center justify-center text-center pt-24 pb-16 px-4" style="background-image: radial-gradient(circle at top, rgba(56, 189, 248, 0.1), transparent 40%);">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-4">The All-in-One <span class="gradient-text">Digital Powerhouse</span></h1>
+                    <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 mb-8">Edit PDFs, timestamp photos, and merge any file format seamlessly. The ultimate suite of tools for creators and businesses, completely free to use.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#" class="nav-link bg-sky-500 text-white font-bold px-8 py-4 rounded-lg cta-button text-lg" data-page="page-pdf-tool">Explore Tools</a>
+                    </div>
+                    <!-- Ad Placeholder 1 -->
+                    <div class="mt-12">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-2920261333638377"
+                             data-ad-slot="7121717550"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+            </div>
+             <!-- About Us Section (Integrated) -->
+            <section id="about-section" class="py-20 sm:py-32 bg-gray-900">
+                <div class="container mx-auto max-w-3xl px-4">
+                    <div class="bg-gray-800 p-8 md:p-12 rounded-2xl border border-gray-700 text-center">
+                        <img src="https://placehold.co/128x128/38bdf8/ffffff?text=HN" alt="Himanshu Narad" class="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-sky-500">
+                        <h2 class="text-3xl font-bold mb-2">Himanshu Narad</h2>
+                        <h3 class="text-sky-400 text-xl mb-6">Automation Enthusiast</h3>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                            Hi! I’m Himanshu Narad an automation enthusiast with years of experience building smart solutions for businesses and freelancers.
+                        </p>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                            From Excel VBA macros to advanced Python scripts and custom open-source software, I help you save time and boost productivity.
+                        </p>
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            Clear communication, fast delivery, and fully documented code are my priorities. Let’s simplify your workflow together! 🚀
+                        </p>
+                         <!-- Ad Placeholder 3 -->
+                        <div class="mt-8">
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-format="autorelaxed"
+                                 data-ad-client="ca-pub-2920261333638377"
+                                 data-ad-slot="8973823451"></ins>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- PDF Tool Page -->
+        <section id="page-pdf-tool" class="page-section min-h-screen flex flex-col items-center justify-center py-24 px-4">
+            <div class="container mx-auto max-w-6xl text-center">
+                <h2 class="text-3xl font-bold mb-2">PDF & Image Toolkit</h2>
+                <p class="text-gray-400 mb-8">Upload PDFs, JPGs, or JPEGs. Drag and drop to reorder, then merge into a single PDF.</p>
+                <div class="bg-gray-800 p-8 rounded-lg border border-gray-700">
+                    <input type="file" id="merger-input" multiple accept=".pdf,.jpg,.jpeg" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-sky-500 file:text-white hover:file:bg-sky-600 mb-4"/>
+                    <div id="merger-preview-container" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4 mt-4 mb-4 min-h-[120px] bg-gray-900/50 p-4 rounded-lg"></div>
+                    <button id="merger-button" class="bg-sky-500 text-white font-bold px-6 py-2 rounded-lg cta-button hidden">Merge & Download PDF</button>
+                    <!-- Ad Placeholder 1 -->
+                    <div class="mt-8">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-2920261333638377"
+                             data-ad-slot="7121717550"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                    </div>
+                </div>
+                <div id="merger-status" class="mt-4 text-lg"></div>
+            </div>
+        </section>
+
+        <!-- Timestamp Tool Page -->
+        <section id="page-timestamp-tool" class="page-section min-h-screen flex items-center justify-center py-24 px-4">
+            <div class="container mx-auto max-w-4xl text-center">
+                <h2 class="text-3xl font-bold mb-2">Photo Timestamper</h2>
+                <p class="text-gray-400 mb-8">Add a custom, detailed timestamp to your images.</p>
+                <div class="bg-gray-800 p-8 rounded-lg border border-gray-700">
+                    <input type="file" id="timestamp-input" accept="image/*" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-500 file:text-white hover:file:bg-indigo-600 mb-4"/>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left mb-4">
+                        <div>
+                            <label for="timestamp-date" class="block text-sm font-medium text-gray-300 mb-1">Custom Date (optional)</label>
+                            <input type="date" id="timestamp-date" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="timestamp-time" class="block text-sm font-medium text-gray-300 mb-1">Custom Time (optional)</label>
+                            <input type="time" id="timestamp-time" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="timestamp-location" class="block text-sm font-medium text-gray-300 mb-1">Address Line 1</label>
+                            <input type="text" id="timestamp-location" placeholder="e.g., Jamner, Maharashtra, India" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="timestamp-address2" class="block text-sm font-medium text-gray-300 mb-1">Address Line 2</label>
+                            <input type="text" id="timestamp-address2" placeholder="e.g., Rp8p+r4c, Jamner, 424206" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="timestamp-lat" class="block text-sm font-medium text-gray-300 mb-1">Latitude</label>
+                            <input type="text" id="timestamp-lat" placeholder="e.g., 20.81703" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="timestamp-long" class="block text-sm font-medium text-gray-300 mb-1">Longitude</label>
+                            <input type="text" id="timestamp-long" placeholder="e.g., 75.735588" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <button id="timestamp-button" class="bg-indigo-500 text-white font-bold px-6 py-2 rounded-lg cta-button">Add Timestamp & Download</button>
+                     <!-- Ad Placeholder 2 -->
+                    <div class="mt-8">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-format="fluid"
+                             data-ad-layout-key="-fb+5w+4e-db+86"
+                             data-ad-client="ca-pub-2920261333638377"
+                             data-ad-slot="1286905128"></ins>
+                    </div>
+                    <div id="timestamp-status" class="mt-4 text-lg"></div>
+                    <canvas id="timestamp-canvas" class="hidden"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PDF Xerox Effect Tool Page -->
+        <section id="page-xerox-tool" class="page-section min-h-screen flex flex-col items-center justify-center py-24 px-4">
+            <div class="container mx-auto max-w-7xl text-center">
+                <h2 class="text-3xl font-bold mb-2">PDF Xerox Effect</h2>
+                <p class="text-gray-400 mb-8">Apply realistic scan and copy effects to your PDF documents.</p>
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Controls Panel -->
+                    <div class="lg:w-1/3 bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-xl font-bold mb-4">Settings</h3>
+                        <input type="file" id="xerox-input" accept=".pdf" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-purple-500 file:text-white hover:file:bg-purple-600 mb-4"/>
+                        <div id="xerox-controls" class="hidden space-y-4 text-left">
+                            <div>
+                                <label for="xerox-contrast" class="block text-sm font-medium">Contrast: <span id="xerox-contrast-value">150</span>%</label>
+                                <input id="xerox-contrast" type="range" min="50" max="300" value="150" class="w-full">
+                            </div>
+                            <div>
+                                <label for="xerox-brightness" class="block text-sm font-medium">Brightness: <span id="xerox-brightness-value">100</span>%</label>
+                                <input id="xerox-brightness" type="range" min="50" max="200" value="100" class="w-full">
+                            </div>
+                             <div>
+                                <label for="xerox-blur" class="block text-sm font-medium">Blur: <span id="xerox-blur-value">0.5</span>px</label>
+                                <input id="xerox-blur" type="range" min="0" max="5" step="0.1" value="0.5" class="w-full">
+                            </div>
+                            <div>
+                                <label for="xerox-noise" class="block text-sm font-medium">Noise: <span id="xerox-noise-value">10</span>%</label>
+                                <input id="xerox-noise" type="range" min="0" max="100" value="10" class="w-full">
+                            </div>
+                            <div>
+                                <label for="xerox-rotate" class="block text-sm font-medium">Rotation: <span id="xerox-rotate-value">0</span>°</label>
+                                <input id="xerox-rotate" type="range" min="-5" max="5" step="0.1" value="0" class="w-full">
+                            </div>
+                             <div>
+                                <label for="xerox-skew" class="block text-sm font-medium">Skew: <span id="xerox-skew-value">0</span></label>
+                                <input id="xerox-skew" type="range" min="-0.1" max="0.1" step="0.005" value="0" class="w-full">
+                            </div>
+                            <div class="flex items-center">
+                                <input id="xerox-grayscale" type="checkbox" checked class="h-4 w-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                <label for="xerox-grayscale" class="ml-2 block text-sm">Grayscale (Scan effect)</label>
+                            </div>
+                            <button id="xerox-process-btn" class="w-full bg-purple-600 text-white font-bold py-3 rounded-lg cta-button mt-4">Process & Download PDF</button>
+                            <!-- Ad Placeholder 2 -->
+                            <div class="mt-8">
+                                <ins class="adsbygoogle"
+                                     style="display:block"
+                                     data-ad-format="fluid"
+                                     data-ad-layout-key="-fb+5w+4e-db+86"
+                                     data-ad-client="ca-pub-2920261333638377"
+                                     data-ad-slot="1286905128"></ins>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Preview Panel -->
+                    <div class="lg:w-2/3 bg-gray-900/50 p-4 rounded-lg flex flex-col items-center justify-center">
+                        <div id="xerox-pagination" class="hidden items-center gap-4 mb-4">
+                             <button id="xerox-prev" class="bg-gray-600 px-4 py-2 rounded-lg">&lt; Prev</button>
+                             <span id="xerox-page-num"></span>
+                             <button id="xerox-next" class="bg-gray-600 px-4 py-2 rounded-lg">Next &gt;</button>
+                        </div>
+                        <div id="xerox-preview-wrapper" class="w-full flex items-center justify-center">
+                            <canvas id="xerox-canvas"></canvas>
+                        </div>
+                         <div id="xerox-status" class="mt-4 text-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Basic App Navigation ---
+        const pages = document.querySelectorAll('.page-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function showPage(pageId) {
+            pages.forEach(page => {
+                const isActive = page.id === pageId;
+                page.classList.toggle('active', isActive);
+                
+                // If the page is being shown, try to load its ads
+                if (isActive) {
+                    // Use a small timeout to ensure the browser has rendered the page and calculated widths
+                    setTimeout(() => {
+                        const adsOnPage = page.querySelectorAll('.adsbygoogle');
+                        adsOnPage.forEach(ad => {
+                            // The 'data-ad-status' attribute is automatically added by AdSense.
+                            // If it's not 'filled', and the ad container is visible, push the ad.
+                            if (ad.offsetParent !== null && ad.getAttribute('data-ad-status') !== 'filled') {
+                               (window.adsbygoogle = window.adsbygoogle || []).push({});
+                            }
+                        });
+                    }, 100); // 100ms delay should be enough for layout reflow
+                }
+            });
+            window.scrollTo(0, 0);
+            mobileMenu.classList.add('hidden');
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                if(pageId) showPage(pageId);
+            });
+        });
+        
+        document.getElementById('home-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('page-home');
+        });
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // --- Smooth Scroll for About Section ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.length > 1 && document.querySelector(href)) {
+                    e.preventDefault();
+                    // If on a different page, switch to home first
+                    if (!document.querySelector('#page-home').classList.contains('active')) {
+                        showPage('page-home');
+                        // Wait a moment for the page to switch before scrolling
+                        setTimeout(() => {
+                            document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                        }, 100);
+                    } else {
+                        document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                    }
+                     if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Initial ad load for the homepage
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('page-home');
+        });
+
+        // --- PDF.js Worker ---
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js`;
+
+        // --- Helper Functions ---
+        function showLoader(statusElementId, message) {
+            const statusEl = document.getElementById(statusElementId);
+            statusEl.innerHTML = `<div class="flex justify-center items-center"><div class="loader mr-4"></div><span>${message}</span></div>`;
+        }
+
+        function hideLoader(statusElementId) {
+            document.getElementById(statusElementId).innerHTML = '';
+        }
+
+        function downloadFile(blob, filename) {
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- PDF & Image Toolkit Logic ---
+        const { PDFDocument, rgb } = PDFLib;
+        const mergerInput = document.getElementById('merger-input');
+        const mergerPreviewContainer = document.getElementById('merger-preview-container');
+        const mergerButton = document.getElementById('merger-button');
+        let mergerSortable = null;
+
+        mergerInput.addEventListener('change', async (e) => {
+            const files = e.target.files;
+            if (!files.length) return;
+            showLoader('merger-status', 'Loading files...');
+            mergerPreviewContainer.innerHTML = '';
+            mergerButton.classList.add('hidden');
+            const filePromises = [];
+
+            for (const file of files) {
+                const promise = new Promise((resolve) => {
+                    const fileId = `file-${Date.now()}-${Math.random()}`;
+                    if (file.type === 'application/pdf') {
+                        const fileReader = new FileReader();
+                        fileReader.onload = async function() {
+                            const typedarray = new Uint8Array(this.result);
+                            mergerPreviewContainer.dataset[fileId] = this.result;
+                            const pdf = await pdfjsLib.getDocument(typedarray).promise;
+                            for (let i = 1; i <= pdf.numPages; i++) {
+                                const page = await pdf.getPage(i);
+                                const viewport = page.getViewport({ scale: 0.3 });
+                                const canvas = document.createElement('canvas');
+                                const context = canvas.getContext('2d');
+                                canvas.height = viewport.height;
+                                canvas.width = viewport.width;
+                                await page.render({ canvasContext: context, viewport: viewport }).promise;
+                                createThumbnail(canvas, 'pdf', fileId, i - 1, file.name);
+                            }
+                            resolve();
+                        };
+                        fileReader.readAsArrayBuffer(file);
+                    } else if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            const img = document.createElement('img');
+                            img.src = event.target.result;
+                            img.classList.add('max-w-full', 'max-h-full', 'object-contain');
+                            mergerPreviewContainer.dataset[fileId] = event.target.result;
+                            createThumbnail(img, 'image', fileId, 0, file.name);
+                            resolve();
+                        }
+                        reader.readAsDataURL(file);
+                    } else {
+                        resolve(); // Resolve for unsupported files
+                    }
+                });
+                filePromises.push(promise);
+            }
+
+            Promise.all(filePromises).then(() => {
+                if (mergerSortable) mergerSortable.destroy();
+                mergerSortable = new Sortable(mergerPreviewContainer, { animation: 150, ghostClass: 'sortable-ghost' });
+                if(mergerPreviewContainer.children.length > 0) mergerButton.classList.remove('hidden');
+                hideLoader('merger-status');
+            });
+        });
+        
+        function createThumbnail(contentElement, type, fileId, pageIndex, fileName) {
+            const div = document.createElement('div');
+            div.classList.add('file-thumbnail', 'p-1', 'bg-white', 'rounded-md', 'flex', 'items-center', 'justify-center');
+            div.dataset.type = type;
+            div.dataset.fileId = fileId;
+            div.dataset.pageIndex = pageIndex;
+            const overlay = document.createElement('div');
+            overlay.classList.add('thumbnail-overlay');
+            overlay.textContent = `${fileName.substring(0,10)}... (p.${pageIndex + 1})`;
+            if(type === 'image') overlay.textContent = fileName.substring(0,10)+"...";
+            div.appendChild(contentElement);
+            div.appendChild(overlay);
+            mergerPreviewContainer.appendChild(div);
+        }
+
+        mergerButton.addEventListener('click', async () => {
+            const thumbnailElements = Array.from(mergerPreviewContainer.children);
+            if (thumbnailElements.length === 0) return;
+            showLoader('merger-status', 'Merging files...');
+            try {
+                const newPdfDoc = await PDFDocument.create();
+                for (const thumb of thumbnailElements) {
+                    const { type, fileId, pageIndex } = thumb.dataset;
+                    if (type === 'pdf') {
+                        const pdfBytes = mergerPreviewContainer.dataset[fileId];
+                        const sourceDoc = await PDFDocument.load(pdfBytes);
+                        const [copiedPage] = await newPdfDoc.copyPages(sourceDoc, [parseInt(pageIndex)]);
+                        newPdfDoc.addPage(copiedPage);
+                    } else if (type === 'image') {
+                        const imageDataUrl = mergerPreviewContainer.dataset[fileId];
+                        const imageBytes = await fetch(imageDataUrl).then(res => res.arrayBuffer());
+                        const image = await newPdfDoc.embedJpg(imageBytes);
+                        const page = newPdfDoc.addPage();
+                        const { width, height } = image.scale(1);
+                        const pageWidth = page.getWidth();
+                        const pageHeight = page.getHeight();
+                        const scale = Math.min(pageWidth / width, pageHeight / height);
+                        page.drawImage(image, {
+                            x: (pageWidth - width * scale) / 2,
+                            y: (pageHeight - height * scale) / 2,
+                            width: width * scale,
+                            height: height * scale,
+                        });
+                    }
+                }
+                const pdfBytes = await newPdfDoc.save();
+                downloadFile(new Blob([pdfBytes], { type: 'application/pdf' }), 'zapz-merged.pdf');
+            } catch (error) {
+                console.error('Error merging files:', error);
+                alert('An error occurred during the merge process.');
+            } finally {
+                hideLoader('merger-status');
+            }
+        });
+
+        // --- Timestamp Tool Logic ---
+        const timestampInput = document.getElementById('timestamp-input');
+        const timestampButton = document.getElementById('timestamp-button');
+        const timestampCanvas = document.getElementById('timestamp-canvas');
+        const dateInput = document.getElementById('timestamp-date');
+        const timeInput = document.getElementById('timestamp-time');
+        const locationInput = document.getElementById('timestamp-location');
+        const address2Input = document.getElementById('timestamp-address2');
+        const latInput = document.getElementById('timestamp-lat');
+        const longInput = document.getElementById('timestamp-long');
+
+        timestampButton.addEventListener('click', () => {
+            const file = timestampInput.files[0];
+            if (!file) { alert('Please select an image file.'); return; }
+            showLoader('timestamp-status', 'Processing image...');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = async () => {
+                    const ctx = timestampCanvas.getContext('2d');
+                    timestampCanvas.width = img.width;
+                    timestampCanvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+
+                    // --- Load assets for timestamp ---
+                    const mapPlaceholder = new Image();
+                    mapPlaceholder.crossOrigin = "Anonymous"; // FIX: Added to prevent canvas tainting
+                    mapPlaceholder.src = 'https://placehold.co/200x200/1f2937/ffffff?text=Map+Preview';
+                    await new Promise((resolve, reject) => {
+                        mapPlaceholder.onload = resolve;
+                        mapPlaceholder.onerror = reject;
+                    });
+
+                    const gpsIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`;
+                    const gpsIcon = new Image();
+                    gpsIcon.src = 'data:image/svg+xml;base64,' + btoa(gpsIconSvg);
+                    await new Promise(resolve => gpsIcon.onload = resolve);
+                    
+                    // --- Prepare text (FIXED LOGIC) ---
+                    let timestamp = new Date(); // Start with current date/time as a base
+
+                    // If a custom date is provided, apply it
+                    if (dateInput.value) {
+                        const [year, month, day] = dateInput.value.split('-').map(Number);
+                        timestamp.setFullYear(year, month - 1, day); // month is 0-indexed
+                    }
+
+                    // If a custom time is provided, apply it
+                    if (timeInput.value) {
+                        const [hours, minutes] = timeInput.value.split(':').map(Number);
+                        timestamp.setHours(hours, minutes, 0, 0); // Set hours and minutes, reset seconds/ms
+                    }
+
+                    const dateString = timestamp.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit'});
+                    const timeString = timestamp.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                    const timezone = "GMT+05:30";
+
+                    const line1 = locationInput.value || "Jamner, Maharashtra, India";
+                    const line2 = address2Input.value || "Rp8p+r4c, Jamner, 424206, India";
+                    const line3 = `Lat ${latInput.value || "20.81703"}° Long ${longInput.value || "75.735588"}°`;
+                    const line4 = `${dateString} ${timeString} ${timezone}`;
+                    const lines = [line1, line2, line3, line4];
+
+                    // --- Style and draw ---
+                    const baseFontSize = Math.round(img.height / 45); // Adjusted for better fit
+                    const padding = baseFontSize;
+                    const lineHeight = baseFontSize * 1.3;
+                    const mapSize = baseFontSize * 4;
+                    const textBlockPadding = baseFontSize;
+                    
+                    ctx.font = `${baseFontSize}px Arial`;
+                    let maxTextWidth = 0;
+                    lines.forEach(line => {
+                        const metrics = ctx.measureText(line);
+                        if (metrics.width > maxTextWidth) maxTextWidth = metrics.width;
+                    });
+                    
+                    // Calculate total box dimensions
+                    const textBlockWidth = maxTextWidth + textBlockPadding * 2;
+                    const mapAndGpsWidth = mapSize + padding;
+                    const totalContentWidth = mapAndGpsWidth + textBlockWidth;
+                    
+                    const boxHeight = padding * 2 + mapSize;
+                    const boxX = padding;
+                    const boxY = img.height - boxHeight - padding;
+
+                    // Draw main background
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+                    ctx.fillRect(boxX, boxY, totalContentWidth, boxHeight);
+
+                    // Draw map placeholder
+                    ctx.drawImage(mapPlaceholder, boxX + padding, boxY + padding, mapSize, mapSize);
+
+                    // Draw text lines
+                    ctx.fillStyle = 'white';
+                    ctx.font = `${baseFontSize}px Arial`;
+                    const textX = boxX + mapAndGpsWidth + textBlockPadding;
+                    let currentY = boxY + padding + baseFontSize;
+                    
+                    lines.forEach((line) => {
+                        ctx.fillText(line, textX, currentY);
+                        currentY += lineHeight;
+                    });
+                    
+                    // Draw GPS icon and text
+                    const gpsIconSize = baseFontSize * 1.5;
+                    const gpsIconX = img.width - padding - gpsIconSize;
+                    const gpsIconY = padding;
+                    ctx.drawImage(gpsIcon, gpsIconX, gpsIconY, gpsIconSize, gpsIconSize);
+                    
+                    ctx.font = `bold ${baseFontSize * 0.8}px Arial`;
+                    const gpsText = "Zapz Map Camera"; // UPDATED TEXT
+                    const gpsTextMetrics = ctx.measureText(gpsText);
+                    ctx.fillText(gpsText, gpsIconX - gpsTextMetrics.width - 5, gpsIconY + baseFontSize);
+
+
+                    timestampCanvas.toBlob((blob) => {
+                        downloadFile(blob, 'timestamped.png');
+                        hideLoader('timestamp-status');
+                    }, 'image/png');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // --- PDF Xerox Effect Logic ---
+        const xeroxInput = document.getElementById('xerox-input');
+        const xeroxControls = document.getElementById('xerox-controls');
+        const xeroxPagination = document.getElementById('xerox-pagination');
+        const xeroxCanvas = document.getElementById('xerox-canvas');
+        const xeroxProcessBtn = document.getElementById('xerox-process-btn');
+
+        let xeroxPdfDoc = null;
+        let xeroxPageNum = 1;
+        let xeroxPageRendering = false;
+        let xeroxPageNumPending = null;
+        let xeroxPageSettings = {}; // Store settings per page
+        const xeroxSourceCanvas = document.createElement('canvas'); // Offscreen canvas for original render
+
+        function saveXeroxPageSettings() {
+            xeroxPageSettings[xeroxPageNum] = {
+                contrast: document.getElementById('xerox-contrast').value,
+                brightness: document.getElementById('xerox-brightness').value,
+                blur: document.getElementById('xerox-blur').value,
+                noise: document.getElementById('xerox-noise').value,
+                rotate: document.getElementById('xerox-rotate').value,
+                skew: document.getElementById('xerox-skew').value,
+                grayscale: document.getElementById('xerox-grayscale').checked,
+            };
+        }
+
+        function loadXeroxPageSettings(pageNum) {
+            const settings = xeroxPageSettings[pageNum] || {
+                contrast: 150, brightness: 100, blur: 0.5, noise: 10, rotate: 0, skew: 0, grayscale: true
+            };
+            
+            document.getElementById('xerox-contrast').value = settings.contrast;
+            document.getElementById('xerox-contrast-value').textContent = settings.contrast;
+            document.getElementById('xerox-brightness').value = settings.brightness;
+            document.getElementById('xerox-brightness-value').textContent = settings.brightness;
+            document.getElementById('xerox-blur').value = settings.blur;
+            document.getElementById('xerox-blur-value').textContent = settings.blur;
+            document.getElementById('xerox-noise').value = settings.noise;
+            document.getElementById('xerox-noise-value').textContent = settings.noise;
+            document.getElementById('xerox-rotate').value = settings.rotate;
+            document.getElementById('xerox-rotate-value').textContent = settings.rotate;
+            document.getElementById('xerox-skew').value = settings.skew;
+            document.getElementById('xerox-skew-value').textContent = settings.skew;
+            document.getElementById('xerox-grayscale').checked = settings.grayscale;
+        }
+
+        async function renderXeroxPage(pageNum, canvas, context) {
+            const page = await xeroxPdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 1.5 });
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            await page.render({ canvasContext: context, viewport }).promise;
+        }
+
+        function applyXeroxFilters(settings) {
+            const sourceCtx = xeroxSourceCanvas.getContext('2d');
+            const targetCtx = xeroxCanvas.getContext('2d');
+            const w = xeroxSourceCanvas.width;
+            const h = xeroxSourceCanvas.height;
+
+            targetCtx.clearRect(0, 0, w, h);
+            targetCtx.save();
+
+            targetCtx.translate(w / 2, h / 2);
+            targetCtx.rotate(parseFloat(settings.rotate) * Math.PI / 180);
+            targetCtx.transform(1, parseFloat(settings.skew), 0, 1, 0, 0);
+            targetCtx.translate(-w / 2, -h / 2);
+
+            targetCtx.filter = `contrast(${settings.contrast}%) brightness(${settings.brightness}%) blur(${settings.blur}px) ${settings.grayscale ? 'grayscale(100%)' : ''}`;
+            
+            targetCtx.drawImage(xeroxSourceCanvas, 0, 0);
+            targetCtx.restore();
+
+            const noise = parseInt(settings.noise);
+            if (noise > 0) {
+                const imageData = targetCtx.getImageData(0, 0, w, h);
+                const data = imageData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    const random = (Math.random() - 0.5) * noise;
+                    data[i] += random;
+                    data[i+1] += random;
+                    data[i+2] += random;
+                }
+                targetCtx.putImageData(imageData, 0, 0);
+            }
+        }
+
+        async function updateXeroxPreview() {
+            if (xeroxPageRendering) {
+                xeroxPageNumPending = xeroxPageNum;
+                return;
+            }
+            xeroxPageRendering = true;
+            
+            loadXeroxPageSettings(xeroxPageNum);
+            await renderXeroxPage(xeroxPageNum, xeroxSourceCanvas, xeroxSourceCanvas.getContext('2d'));
+            
+            xeroxCanvas.width = xeroxSourceCanvas.width;
+            xeroxCanvas.height = xeroxSourceCanvas.height;
+            applyXeroxFilters(xeroxPageSettings[xeroxPageNum]);
+            
+            xeroxPageRendering = false;
+            if (xeroxPageNumPending !== null) {
+                const pending = xeroxPageNumPending;
+                xeroxPageNumPending = null;
+                updateXeroxPreview(pending);
+            }
+        }
+
+        xeroxInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            showLoader('xerox-status', 'Loading PDF...');
+            xeroxControls.classList.add('hidden');
+            xeroxPagination.classList.add('hidden');
+            xeroxPageSettings = {}; // Reset settings on new file
+
+            const fileReader = new FileReader();
+            fileReader.onload = async function() {
+                try {
+                    const typedarray = new Uint8Array(this.result);
+                    xeroxPdfDoc = await pdfjsLib.getDocument(typedarray).promise;
+                    // Initialize settings for all pages
+                    for (let i = 1; i <= xeroxPdfDoc.numPages; i++) {
+                        xeroxPageSettings[i] = { contrast: 150, brightness: 100, blur: 0.5, noise: 10, rotate: 0, skew: 0, grayscale: true };
+                    }
+                    xeroxPageNum = 1;
+                    xeroxControls.classList.remove('hidden');
+                    xeroxPagination.classList.remove('hidden');
+                    xeroxPagination.classList.add('flex');
+                    document.getElementById('xerox-page-num').textContent = `Page ${xeroxPageNum} of ${xeroxPdfDoc.numPages}`;
+                    await updateXeroxPreview();
+                    hideLoader('xerox-status');
+                } catch (error) {
+                    console.error("Error loading PDF for Xerox tool:", error);
+                    alert("Could not load PDF. It may be corrupted or password-protected.");
+                    hideLoader('xerox-status');
+                }
+            };
+            fileReader.readAsArrayBuffer(file);
+        });
+
+        ['xerox-contrast', 'xerox-brightness', 'xerox-blur', 'xerox-noise', 'xerox-rotate', 'xerox-skew', 'xerox-grayscale'].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', () => {
+                if (el.type === 'range' && document.getElementById(`${id}-value`)) {
+                    document.getElementById(`${id}-value`).textContent = el.value;
+                }
+                if (xeroxPdfDoc) {
+                    saveXeroxPageSettings();
+                    applyXeroxFilters(xeroxPageSettings[xeroxPageNum]);
+                }
+            });
+        });
+        
+        document.getElementById('xerox-prev').addEventListener('click', () => {
+            if (xeroxPageNum <= 1) return;
+            saveXeroxPageSettings();
+            xeroxPageNum--;
+            document.getElementById('xerox-page-num').textContent = `Page ${xeroxPageNum} of ${xeroxPdfDoc.numPages}`;
+            updateXeroxPreview();
+        });
+
+        document.getElementById('xerox-next').addEventListener('click', () => {
+            if (xeroxPageNum >= xeroxPdfDoc.numPages) return;
+            saveXeroxPageSettings();
+            xeroxPageNum++;
+            document.getElementById('xerox-page-num').textContent = `Page ${xeroxPageNum} of ${xeroxPdfDoc.numPages}`;
+            updateXeroxPreview();
+        });
+
+        xeroxProcessBtn.addEventListener('click', async () => {
+            if (!xeroxPdfDoc) {
+                alert("Please load a PDF first.");
+                return;
+            }
+            saveXeroxPageSettings(); // Save settings for the current page before processing
+            showLoader('xerox-status', 'Processing all pages...');
+            
+            const newPdfDoc = await PDFDocument.create();
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+
+            for (let i = 1; i <= xeroxPdfDoc.numPages; i++) {
+                showLoader('xerox-status', `Processing page ${i} of ${xeroxPdfDoc.numPages}...`);
+                await renderXeroxPage(i, xeroxSourceCanvas, xeroxSourceCanvas.getContext('2d'));
+                
+                tempCanvas.width = xeroxSourceCanvas.width;
+                tempCanvas.height = xeroxSourceCanvas.height;
+                applyXeroxFiltersToContext(tempCtx, xeroxSourceCanvas, xeroxPageSettings[i]);
+                
+                const imageDataUrl = tempCanvas.toDataURL('image/jpeg', 0.8);
+                const imageBytes = await fetch(imageDataUrl).then(res => res.arrayBuffer());
+                
+                const image = await newPdfDoc.embedJpg(imageBytes);
+                const page = newPdfDoc.addPage([tempCanvas.width, tempCanvas.height]);
+                page.drawImage(image, { x: 0, y: 0, width: tempCanvas.width, height: tempCanvas.height });
+            }
+
+            const pdfBytes = await newPdfDoc.save();
+            downloadFile(new Blob([pdfBytes], { type: 'application/pdf' }), 'xeroxed.pdf');
+            hideLoader('xerox-status');
+        });
+
+        function applyXeroxFiltersToContext(targetCtx, sourceCanvas, settings) {
+            const w = sourceCanvas.width;
+            const h = sourceCanvas.height;
+
+            targetCtx.clearRect(0, 0, w, h);
+            targetCtx.save();
+
+            targetCtx.translate(w / 2, h / 2);
+            targetCtx.rotate(parseFloat(settings.rotate) * Math.PI / 180);
+            targetCtx.transform(1, parseFloat(settings.skew), 0, 1, 0, 0);
+            targetCtx.translate(-w / 2, -h / 2);
+
+            targetCtx.filter = `contrast(${settings.contrast}%) brightness(${settings.brightness}%) blur(${settings.blur}px) ${settings.grayscale ? 'grayscale(100%)' : ''}`;
+            
+            targetCtx.drawImage(sourceCanvas, 0, 0);
+            targetCtx.restore();
+
+            const noise = parseInt(settings.noise);
+            if (noise > 0) {
+                const imageData = targetCtx.getImageData(0, 0, w, h);
+                const data = imageData.data;
+                for (let i = 0; i < data.length; i += 4) {
+                    const random = (Math.random() - 0.5) * noise;
+                    data[i] += random;
+                    data[i+1] += random;
+                    data[i+2] += random;
+                }
+                targetCtx.putImageData(imageData, 0, 0);
+            }
+        }
+
+    </script>
+</body>
+</html>
